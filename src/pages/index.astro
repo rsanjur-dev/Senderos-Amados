@@ -18,7 +18,7 @@ import Estanque from '../assets/galeria/Boquete (14).jpg'
 
 const pageTitle = 'Hospedaje en Boquete, Panamá | Senderos Amados'
 const pageDescription =
-  'Senderos Amados: tres casas en una finca de casi una hectárea en Boquete, Panamá, a 3 minutos del centro. Reserva directo con la familia desde $75 la noche.'
+  'Senderos Amados: tres casas en una finca de casi una hectárea en Boquete, Panamá, a 3 minutos del centro. Reserva directo con la familia desde $75 la noche, o la finca entera por $295.'
 
 const features = [
   {
@@ -89,7 +89,7 @@ const finca = [
           Ver fechas y reservar
         </a>
         <a href="#casas" class="inline-block underline underline-offset-4 hover:text-yellow-300 font-semibold">
-          Desde $75 la noche · ver las casas
+          Desde $75 la noche, sin mascotas · ver las casas
         </a>
       </div>
     </div>
@@ -130,8 +130,11 @@ const finca = [
   <section id="casas" class="py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
       <h2 class="text-4xl font-extrabold text-green-800 mb-3 text-center">Las casas</h2>
-      <p class="text-center text-gray-600 mb-10">
-        Precio por noche para 1 o 2 personas; cada persona adicional suma. Mascotas: $20 la noche cada una.
+      <p class="text-center text-gray-600 mb-3">
+        Solo dinos cuántas personas son: te asignamos las casas y te damos el precio. Hasta 11 personas.
+      </p>
+      <p class="text-center mb-10">
+        <span class="inline-block bg-yellow-100 text-yellow-900 font-bold px-4 py-2 rounded-full">No incluye mascotas: $20 por noche cada una</span>
       </p>
       <div class="grid md:grid-cols-2 gap-6 mb-8">
         <Image src={CasaPrincipal} alt="Una de las casas de Senderos Amados" class="rounded-2xl shadow-lg w-full h-72 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
@@ -146,18 +149,26 @@ const finca = [
               <p class="mt-4 text-3xl font-extrabold text-green-700">
                 {casa.precio} <span class="text-base font-medium text-gray-500">la noche</span>
               </p>
-              <p class="text-sm text-gray-500">+{casa.adicional} por persona adicional</p>
+              <p class="text-sm text-gray-500">Para 1 o 2 personas · +{casa.adicional} por persona adicional</p>
+              <p class="text-sm font-semibold text-yellow-800 mt-1">No incluye mascotas</p>
             </a>
           ))
         }
       </div>
       <a href="/reservas/" class="mt-6 flex flex-wrap gap-4 justify-between items-center p-6 rounded-2xl bg-green-800 text-white hover:bg-green-700 transition">
         <span>
-          <span class="block text-2xl font-bold">Toda la propiedad para ti</span>
-          <span class="text-green-100">Las tres casas, hasta 11 personas</span>
+          <span class="block text-2xl font-bold">Reserva la finca entera</span>
+          <span class="text-green-100">Las tres casas solo para tu grupo, privada, hasta 11 personas</span>
         </span>
-        <span class="text-3xl font-extrabold text-yellow-300">$400 <span class="text-base font-medium text-green-100">la noche</span></span>
+        <span class="text-right">
+          <span class="block text-3xl font-extrabold text-yellow-300">$295 <span class="text-base font-medium text-green-100">la noche</span></span>
+          <span class="text-sm font-semibold text-yellow-200">No incluye mascotas: $20 por noche cada una</span>
+        </span>
       </a>
+      <div class="mt-6 p-5 rounded-2xl border border-green-200 bg-green-50 text-green-900">
+        <p class="font-bold mb-1">Reglas de la casa</p>
+        <p>No se permiten fiestas ni visitas que se queden a dormir.</p>
+      </div>
     </div>
   </section>
 
