@@ -8,5 +8,5 @@
     "binding": "ASSETS",
     "run_worker_first": ["/reservas", "/reservas/*"]
   },
-  "services": [{ "binding": "RESERVAS", "service": "reserva-senderosamados" }]
+  "services": [{ "binding": "RESERVAS", "service": "senderos-amados-reservas" }]
 }

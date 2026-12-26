@@ -1,17 +1,25 @@
 ---
-// src/pages/index.astro
+// Portada renovada (2026-12-26): fotos reales de la finca y reserva directa en /reservas.
+import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import FeatureCard from '../components/FeatureCard.astro' // Crearemos este en el paso 4
+import FeatureCard from '../components/FeatureCard.astro'
 import Ubicacion from '../assets/Ubicacion.jpeg'
-import CasaPrincipal from '../assets/galeria/CasaPrincipal.png'
+import Portada from '../assets/galeria/Boquete (16).jpg'
 import Apartamentos from '../assets/galeria/Apartamentos.png'
+import CasaPrincipal from '../assets/galeria/CasaPrincipal.png'
 import Piscina from '../assets/galeria/Piscina.png'
+import Familia from '../assets/galeria/Boquete (10).jpg'
+import Gallinas from '../assets/galeria/Boquete (1).jpg'
+import Pavos from '../assets/galeria/Boquete (3).jpg'
+import Mangos from '../assets/galeria/Boquete (5).jpg'
+import Guineos from '../assets/galeria/Boquete (11).jpg'
+import Jardin from '../assets/galeria/Boquete (8).jpg'
+import Estanque from '../assets/galeria/Boquete (14).jpg'
 
 const pageTitle = 'Hospedaje en Boquete, Panamá | Senderos Amados'
 const pageDescription =
-  'Descubre Senderos Amados, un hospedaje rodeado de naturaleza en Boquete, Panamá, a pocos minutos del centro, con jardines, piscina y apartamentos.'
+  'Senderos Amados: tres casas en una finca de casi una hectárea en Boquete, Panamá, a 3 minutos del centro. Reserva directo con la familia desde $75 la noche.'
 
-// Datos de ejemplo para las tarjetas de características (puedes cambiarlos)
 const features = [
   {
     title: 'Propiedad de 9900 m²',
@@ -38,242 +46,148 @@ const features = [
     icon: '🐔',
   },
 ]
-// URLs de placeholder para las imágenes
-import mainImagePlaceholder from '@/assets/galeria/Boquete (17).jpg'
-import image1 from '@/assets/galeria/Boquete (1).jpg'
-import image2 from '@/assets/galeria/Boquete (2).jpg'
-// Puedes copiar las imágenes de placeholder a la carpeta public/images para que funcionen,
-// o simplemente reemplazarlas con tus propias fotos.
+
+// Mismos precios que la API de reservas (lib/pricing.js); el total real lo calcula el servidor.
+const casas = [
+  { nombre: 'Casa 1', personas: 4, camas: '1 cama doble y 2 camas 3/4', precio: '$75', adicional: '$12.50' },
+  { nombre: 'Casa 2', personas: 4, camas: '2 camas dobles', precio: '$75', adicional: '$12.50' },
+  { nombre: 'Casa 3', personas: 3, camas: '3 camas 3/4', precio: '$80', adicional: '$15' },
+]
+
+const finca = [
+  { foto: Gallinas, texto: 'Gallinas sueltas por el jardín' },
+  { foto: Pavos, texto: 'Pavos y aves de la finca' },
+  { foto: Mangos, texto: 'Mangos del árbol' },
+  { foto: Guineos, texto: 'Guineos de la casa' },
+  { foto: Jardin, texto: 'Senderos entre jardines' },
+  { foto: Estanque, texto: 'Rincones con agua y sombra' },
+]
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <section
-    class="relative h-[60vh] flex items-center justify-center text-white overflow-hidden"
-  >
-    <div
-      class="absolute inset-0 bg-cover bg-center"
-      style={`background-image: url('${mainImagePlaceholder.src}'); background-color: #333; background-position: center calc(50% + 500px);`}
-    >
-      <div class="absolute inset-0 bg-black opacity-40"></div>
-    </div>
-
-    <div class="relative z-10 text-center px-4">
-      <h1
-        class="text-5xl md:text-7xl font-bold mb-4 tracking-tight shadow-text"
-      >
-        Senderos Amados
-      </h1>
-      <p class="text-xl md:text-2xl font-light italic">
-        Tu Refugio de Paz en Boquete
+  <section class="relative min-h-[70vh] flex items-end text-white overflow-hidden">
+    <Image
+      src={Portada}
+      alt="Vista de las montañas de Boquete con arcoíris desde Senderos Amados"
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 pt-32">
+      <p class="uppercase tracking-widest text-yellow-300 text-sm font-bold mb-3">Boquete, Chiriquí · Panamá</p>
+      <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight max-w-3xl">Senderos Amados</h1>
+      <p class="text-xl md:text-2xl max-w-2xl mb-8">
+        Tres casas en una finca de casi una hectárea, a 3 minutos del centro. Reserva directo con la familia.
       </p>
-      <a
-        href="#disponibilidad"
-        class="mt-8 inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-8 py-3 rounded-full text-lg font-bold transition duration-300 transform hover:scale-105 shadow-xl"
-      >
-        ¡Reserva tu Escapada Mágica!
-      </a>
+      <div class="flex flex-wrap gap-4 items-center">
+        <a
+          href="/reservas/"
+          class="inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-8 py-3 rounded-full text-lg font-bold transition duration-300 shadow-xl"
+        >
+          Ver fechas y reservar
+        </a>
+        <a href="#casas" class="inline-block underline underline-offset-4 hover:text-yellow-300 font-semibold">
+          Desde $75 la noche · ver las casas
+        </a>
+      </div>
     </div>
   </section>
 
   <section id="acerca" class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-4xl font-extrabold text-green-800 mb-6">
-        Escapada Mágica en Senderos Amados
-      </h2>
-      <p class="text-lg text-gray-600 mb-4">
-        ¡Bienvenido a Senderos Amados, el lugar donde la naturaleza te invita a
-        detener el tiempo! Imagina despertar con el suave canto de los pájaros y
-        el aroma fresco de las montañas, enclavado en el corazón del pintoresco
-        Boquete, pero en un santuario de paz que te hará olvidar el bullicio.
-        Este no es solo un alojamiento, es una experiencia de inmersión total en
-        la serenidad.
-      </p>
-      <p class="text-xl font-semibold text-green-700">
-        Te espera una propiedad espectacular de casi una hectárea (9,900 m²)
-        donde la tranquilidad no solo se respira, ¡se vive!
-      </p>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-4xl font-extrabold text-green-800 mb-6">Un refugio de paz en Boquete</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Despierta con el canto de los pájaros y el aire fresco de la montaña. Senderos Amados es una
+          finca familiar de 9,900 m² con jardines, árboles frutales, piscina y animales sueltos, lejos
+          del bullicio pero cerca de todo.
+        </p>
+        <p class="text-lg text-gray-600">
+          Aquí te atiende la familia: escríbenos y te ayudamos a armar tu estadía.
+        </p>
+      </div>
+      <Image
+        src={Familia}
+        alt="La familia de Senderos Amados"
+        class="rounded-2xl shadow-xl w-full h-80 object-cover"
+        widths={[480, 800]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
     </div>
   </section>
 
   <section id="servicios" class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-100">
     <div class="max-w-6xl mx-auto text-center">
-      <h3 class="text-3xl font-bold text-green-800 mb-10">
-        Nuestras Comodidades Clave y Ventajas
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <h2 class="text-3xl font-bold text-green-800 mb-10">Por qué te va a gustar</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        {features.map((feature) => <FeatureCard title={feature.title} description={feature.description} icon={feature.icon} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="casas" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-extrabold text-green-800 mb-3 text-center">Las casas</h2>
+      <p class="text-center text-gray-600 mb-10">
+        Precio por noche para 1 o 2 personas; cada persona adicional suma. Mascotas: $20 la noche cada una.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <Image src={CasaPrincipal} alt="Una de las casas de Senderos Amados" class="rounded-2xl shadow-lg w-full h-72 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
+        <Image src={Apartamentos} alt="Otra de las casas de Senderos Amados entre jardines" class="rounded-2xl shadow-lg w-full h-72 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {
-          features.map((feature) => (
-            <FeatureCard
-              title={feature.title}
-              description={feature.description}
-              icon={feature.icon}
-            />
+          casas.map((casa) => (
+            <a href="/reservas/" class="block p-6 bg-white rounded-2xl shadow-lg border-t-4 border-green-600 hover:shadow-2xl transition">
+              <h3 class="text-2xl font-bold text-green-800">{casa.nombre}</h3>
+              <p class="text-gray-600 mt-1">Hasta {casa.personas} personas · {casa.camas}</p>
+              <p class="mt-4 text-3xl font-extrabold text-green-700">
+                {casa.precio} <span class="text-base font-medium text-gray-500">la noche</span>
+              </p>
+              <p class="text-sm text-gray-500">+{casa.adicional} por persona adicional</p>
+            </a>
           ))
         }
       </div>
+      <a href="/reservas/" class="mt-6 flex flex-wrap gap-4 justify-between items-center p-6 rounded-2xl bg-green-800 text-white hover:bg-green-700 transition">
+        <span>
+          <span class="block text-2xl font-bold">Toda la propiedad para ti</span>
+          <span class="text-green-100">Las tres casas, hasta 11 personas</span>
+        </span>
+        <span class="text-3xl font-extrabold text-yellow-300">$400 <span class="text-base font-medium text-green-100">la noche</span></span>
+      </a>
     </div>
   </section>
 
-  <section class="py-16 bg-gray-100">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-    >
-      <div class="space-y-4">
-        <h3 class="text-3xl font-bold text-green-700">
-          Un Jardín sin Límites para tu Desconexión
-        </h3>
-        <p class="text-gray-600">
-          La joya de la corona es nuestro inmenso y cuidado jardín de <strong
-            class="font-bold">9,900 m²</strong
-          >. Olvídate de los espacios reducidos; aquí, los niños pueden correr
-          libres, puedes practicar yoga bajo el rocío de la mañana o simplemente
-          caminar y respirar el clima fresco y revitalizante de Boquete.
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-100">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <Image src={Piscina} alt="Piscina rodeada de árboles en Senderos Amados" class="rounded-2xl shadow-xl w-full h-80 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
+      <div>
+        <h2 class="text-3xl font-bold text-green-800 mb-4">Piscina y jardines</h2>
+        <p class="text-lg text-gray-600">
+          Una piscina entre palmas y guineos, hamacas y caminos para recorrer la finca. Rincones para leer,
+          hacer yoga o simplemente respirar.
         </p>
-        <p class="text-gray-600 font-medium italic">
-          Encontrarás muchos lugares estratégicamente ubicados para sentarte,
-          leer un libro, tomar un café o simplemente contemplar el paisaje
-          montañoso.
-        </p>
-      </div>
-      <div class="bg-gray-300 h-96 rounded-lg shadow-xl overflow-hidden">
-        <img
-          src={image1.src}
-          alt="Jardín de Senderos Amados en Boquete"
-          class="w-full h-full object-cover"
-        />
       </div>
     </div>
   </section>
 
-  <section class="py-16">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-    >
-      <div
-        class="bg-gray-300 h-96 rounded-lg shadow-xl overflow-hidden order-last md:order-first"
-      >
-        <img
-          src={image2.src}
-          alt="Boquete Centro cerca de la Finca"
-          class="w-full h-full object-cover"
-        />
+  <section class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-green-800 mb-8 text-center">La vida en la finca</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {
+          finca.map((item) => (
+            <figure class="relative overflow-hidden rounded-2xl shadow-md">
+              <Image src={item.foto} alt={item.texto} class="w-full h-44 md:h-60 object-cover" widths={[320, 480]} sizes="(min-width: 768px) 33vw, 50vw" />
+              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold px-3 pt-6 pb-2">{item.texto}</figcaption>
+            </figure>
+          ))
+        }
       </div>
-      <div class="space-y-4 order-first md:order-last">
-        <h3 class="text-3xl font-bold text-green-700">
-          Ubicación Insuperable y Comodidad Total
-        </h3>
-        <p class="text-gray-600">
-          Lo increíble de esta finca es su perfecta dualidad: te sentirás en un
-          retiro rural, pero estás a solo <strong class="font-bold"
-            >3 minutos caminando</strong
-          > del vibrante Parque Central de Boquete.
-        </p>
-        <ul class="list-disc list-inside text-gray-600 font-medium">
-          <li>
-            Disfruta de la gastronomía y el ambiente festivo cuando quieras.
-          </li>
-          <li>Regresa a la calma en un instante.</li>
-          <li>
-            Contamos con <strong class="font-bold"
-              >amplio estacionamiento</strong
-            > dentro de la propiedad, garantizando la seguridad de tu vehículo.
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección Casa Principal -->
-  <section class="py-16 bg-gray-100">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-    >
-      <div class="space-y-4">
-        <h3 class="text-3xl font-bold text-green-700">Casa Principal</h3>
-        <p class="text-gray-600">
-          La casa principal es el corazón de Senderos Amados, diseñada con
-          arquitectura tradicional boqueteña y comodidades modernas. Con amplios
-          espacios sociales, cocina totalmente equipada y vistas espectaculares
-          al jardín.
-        </p>
-        <ul class="list-disc list-inside text-gray-600 font-medium">
-          <li>3 habitaciones cómodas con vistas al jardín</li>
-          <li>Sala de estar con chimenea</li>
-          <li>Cocina gourmet con isla central</li>
-          <li>Terraza cubierta ideal para disfrutar del café matutino</li>
-        </ul>
-      </div>
-      <div class="bg-gray-300 h-96 rounded-lg shadow-xl overflow-hidden">
-        <img
-          src={CasaPrincipal.src}
-          alt="Casa Principal de Senderos Amados"
-          class="w-full h-full object-cover"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección Apartamentos/Casas de Alquiler -->
-  <section class="py-16">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-    >
-      <div
-        class="bg-gray-300 h-96 rounded-lg shadow-xl overflow-hidden order-last md:order-first"
-      >
-        <img
-          src={Apartamentos.src}
-          alt="Apartamentos de Senderos Amados"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="space-y-4 order-first md:order-last">
-        <h3 class="text-3xl font-bold text-green-700">
-          Apartamentos Independientes
-        </h3>
-        <p class="text-gray-600">
-          Contamos con apartamentos totalmente independientes que ofrecen
-          privacidad y comodidad. Cada uno está amueblado y equipado para una
-          estancia prolongada con todas las comodidades.
-        </p>
-        <ul class="list-disc list-inside text-gray-600 font-medium">
-          <li>2 apartamentos de 1 habitación</li>
-          <li>Cocina completa y área de lavado</li>
-          <li>Entrada independiente y estacionamiento privado</li>
-          <li>Wifi de alta velocidad y zona de trabajo</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección Piscina -->
-  <section class="py-16 bg-gray-100">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-    >
-      <div class="space-y-4">
-        <h3 class="text-3xl font-bold text-green-700">
-          Piscina y Zonas Húmedas
-        </h3>
-        <p class="text-gray-600">
-          Nuestra piscina es el lugar perfecto para relajarse después de un día
-          de exploración. Diseñada para disfrutar del clima privilegiado de
-          Boquete con áreas de sol y sombra.
-        </p>
-        <ul class="list-disc list-inside text-gray-600 font-medium">
-          <li>Piscina de 8x4 metros con calefacción solar</li>
-          <li>Jacuzzi para 4 personas</li>
-          <li>Área de BBQ y zona social exterior</li>
-          <li>Baños y duchas exteriores</li>
-        </ul>
-      </div>
-      <div class="bg-gray-300 h-96 rounded-lg shadow-xl overflow-hidden">
-        <img
-          src={Piscina.src}
-          alt="Piscina de Senderos Amados"
-          class="w-full h-full object-cover"
-        />
-      </div>
+      <p class="text-center mt-6"><a href="/galeria" class="text-green-700 font-semibold underline underline-offset-4">Ver toda la galería</a></p>
     </div>
   </section>
 
@@ -351,29 +265,18 @@ import image2 from '@/assets/galeria/Boquete (2).jpg'
     </div>
   </section>
 
-  <section
-    id="disponibilidad"
-    class="bg-green-700 text-white py-12 text-center"
-  >
-    <h3 class="text-3xl md:text-4xl font-bold mb-4">
-      ¡Tu aventura de tranquilidad te espera!
-    </h3>
-    <p class="text-xl mb-8">
-      Ven a recargar energías, a disfrutar de la belleza escénica de Boquete y a
-      vivir la magia de un lugar diseñado para tu paz.
-    </p>
+  <section id="disponibilidad" class="bg-green-700 text-white py-14 text-center px-4">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">¡Tu escapada de tranquilidad te espera!</h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">Mira qué casas están libres, cuánto cuesta y envía tu solicitud. La familia te confirma por WhatsApp.</p>
     <a
       href="/reservas/"
-      class="inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-10 py-4 rounded-full text-xl font-bold transition duration-300 transform hover:scale-105 shadow-2xl"
+      class="inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-10 py-4 rounded-full text-xl font-bold transition duration-300 shadow-2xl"
     >
-      Consultar Disponibilidad
+      Ver fechas y reservar
     </a>
     <p class="mt-6 text-green-100">
       ¿Prefieres Booking?
-      <a
-        href="https://www.booking.com/hotel/pa/los-senderos-amados.html"
-        class="underline hover:text-yellow-300">Míranos allí</a
-      >
+      <a href="https://www.booking.com/hotel/pa/los-senderos-amados.html" class="underline hover:text-yellow-300">Míranos allí</a>
     </p>
   </section>
 </BaseLayout>
