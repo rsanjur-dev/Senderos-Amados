@@ -1,0 +1,104 @@
+/* Senderos Amados · Álbum de familia (kit de Klary, 2026-12-27). Solo la portada. */
+@font-face { font-family: Fraunces; src: url(fuentes/fraunces-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(fuentes/fraunces-latin-700-italic.woff2) format('woff2'); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(fuentes/dm-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+
+.album-body { background: #ffecd2 url(papel.webp) repeat; background-size: 38px; color: #562110; }
+.album { --tinta: #842010; --cacao: #562110; --hilo: #ffd9ac; --rojo: #a51d09; --crema: #fffaf1; --costura: 1.5px dashed #ad3219;
+  font: 500 16px/1.45 'DM Sans', system-ui, sans-serif; color: var(--cacao); }
+.album *, .album *::before, .album *::after { box-sizing: border-box; }
+.album h1, .album h2, .album h3 { font: 800 clamp(38px, 13vw, 84px)/0.98 Fraunces, Georgia, serif; color: var(--tinta); letter-spacing: -0.044em; margin: 0.3em auto; text-align: center; }
+.album h2 { font-size: clamp(30px, 9vw, 52px); }
+.album h3 { font-size: clamp(24px, 7vw, 36px); margin: 0.1em auto; }
+.album a { color: var(--tinta); }
+.album .lema { font: italic 700 clamp(18px, 5.4vw, 30px)/1.14 Fraunces, Georgia, serif; text-align: center; margin: 10px 14px 14px; }
+.album .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer;
+  color: #fff1d7; background: var(--rojo) url(tela.webp) repeat; background-size: 45px; border: 1px solid #751c0d;
+  box-shadow: 0 3px 5px #69200635, inset 0 1px 2px #ffffff42; outline: 1.5px dashed var(--hilo); outline-offset: -5px;
+  border-radius: 15px; min-height: 44px; min-width: 44px; padding: 9px 16px; font: 800 18px/1.12 Fraunces, Georgia, serif; }
+.album .principal { display: flex; width: calc(100% - 28px); max-width: 520px; margin: 8px auto; min-height: 58px; font-size: clamp(22px, 6.5vw, 32px); }
+.album :focus-visible { outline: 3px solid #214c31 !important; outline-offset: 2px !important; }
+.album .mantel { height: 36px; background: url(mantel.webp) center / 390px 36px repeat-x; margin: 22px 0 10px; }
+.album .rama { display: inline-block; width: 46px; height: 27px; background: url(rama.webp) center / contain no-repeat; vertical-align: middle; mix-blend-mode: darken; }
+.album .rama.espejo { transform: scaleX(-1); }
+.album .centro { text-align: center; }
+
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 51px; padding: 2px 8px 2px 10px; border-bottom: var(--costura); max-width: 1440px; margin: 0 auto; }
+.cabecera .marca img { display: block; width: min(76vw, 300px); height: auto; mix-blend-mode: darken; }
+.nav-escritorio { display: none; }
+.nav-movil { position: relative; }
+.nav-movil summary { list-style: none; display: grid; gap: 5px; place-content: center; width: 44px; height: 44px; cursor: pointer; }
+.nav-movil summary::-webkit-details-marker { display: none; }
+.nav-movil summary span { display: block; width: 26px; height: 3px; border-radius: 2px; background: var(--tinta); }
+.nav-movil nav { position: absolute; right: 0; top: 48px; z-index: 30; display: grid; min-width: 200px; padding: 6px; background: var(--crema); border: 1px solid #e8c9a3; border-radius: 14px; box-shadow: 0 6px 18px #6d300e33; }
+.nav-movil nav a { padding: 12px 14px; font: 800 18px/1.1 Fraunces, Georgia, serif; text-decoration: none; border-radius: 10px; }
+
+.hero { max-width: 1440px; margin: 0 auto; text-align: center; }
+.hero .lugar { margin: 14px 0 0; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.hero .lugar::before, .hero .lugar::after { content: '-----'; margin: 0 10px; letter-spacing: 1px; }
+.hero h1 { margin: 6px auto 8px; }
+.collage img { display: block; width: 100%; height: auto; }
+
+.casas { max-width: 1200px; margin: 0 auto; padding: 0 0 8px; }
+.casas h2 .gallina { display: inline-block; width: 52px; height: auto; vertical-align: middle; }
+.casas .intro { text-align: center; margin: 0 16px 10px; }
+.casas .ancho { display: block; width: 100%; height: auto; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; }
+.dos .columna:first-child { border-right: var(--costura); }
+.columna { text-align: center; padding: 6px 10px 14px; display: grid; gap: 4px; justify-items: center; }
+.columna h3 { margin: 0; }
+.cupo { font: italic 700 15px/1.2 Fraunces, Georgia, serif; margin: 0; }
+.precio { border: var(--costura); border-radius: 13px; padding: 6px 12px; margin: 4px 0; display: grid; }
+.precio b { font: 800 clamp(20px, 6vw, 26px)/1.05 Fraunces, Georgia, serif; color: var(--tinta); }
+.precio small { font-size: 0.85rem; }
+.adicional { font-size: 0.85rem; margin: 0 0 4px; }
+.casa3 { display: grid; grid-template-columns: 52% 1fr; align-items: center; border-top: var(--costura); border-bottom: var(--costura); }
+.casa3 img { width: 100%; height: auto; }
+.escritorio { display: none; }
+.finca-entera { position: relative; margin: 18px 12px; padding: 22px 16px 18px; text-align: center; outline: 10px solid; outline-color: #c33a2c; outline-offset: -10px; box-shadow: inset 0 0 0 14px #fff3e6; background-image: repeating-linear-gradient(90deg, #c33a2c26 0 8px, transparent 8px 16px), repeating-linear-gradient(0deg, #c33a2c26 0 8px, transparent 8px 16px); background-size: 100% 14px, 14px 100%; background-repeat: repeat-x, repeat-y; background-color: #fffaf1; }
+.finca-entera h3 { margin: 6px auto 2px; }
+.finca-entera p { margin: 2px 0; }
+.finca-entera .flor { position: absolute; top: 18px; width: 44px; height: auto; }
+.finca-entera .izq { left: 18px; } .finca-entera .der { right: 18px; }
+.avisos { list-style: none; margin: 10px 14px; padding: 10px 0 0; border-top: var(--costura); display: grid; gap: 8px; font-size: 0.95rem; }
+.avisos li { display: flex; gap: 10px; align-items: center; justify-content: center; text-align: center; }
+.avisos img { width: 28px; height: auto; flex: none; }
+
+.fotos { max-width: 1000px; margin: 0 auto; padding: 4px 14px; }
+.foto-pegada { display: block; width: 100%; height: auto; max-width: 680px; margin: 0 auto; border: 8px solid #fffaf1; box-shadow: 0 4px 12px #6d300e33; transform: rotate(-1deg); }
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.galeria figure { margin: 0; background: #fffaf1; padding: 6px 6px 8px; box-shadow: 0 3px 8px #6d300e2b; }
+.galeria figure:nth-child(odd) { transform: rotate(-1deg); } .galeria figure:nth-child(even) { transform: rotate(1deg); }
+.galeria img { display: block; width: 100%; height: 150px; object-fit: cover; }
+.galeria figcaption { font: italic 700 14px/1.2 Fraunces, Georgia, serif; text-align: center; margin-top: 6px; }
+.album-seccion { background: transparent !important; }
+.album #ubicacion h2, .album #ubicacion h3 { font-family: Fraunces, Georgia, serif; color: var(--tinta); }
+.cierre { padding: 10px 0 30px; }
+
+@media (min-width: 720px) {
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .galeria img { height: 200px; }
+}
+@media (min-width: 900px) {
+  .cabecera { min-height: 78px; padding: 4px 32px; }
+  .nav-movil { display: none; }
+  .nav-escritorio { display: flex; align-items: center; gap: 28px; }
+  .nav-escritorio a:not(.boton) { font: 800 20px/1 Fraunces, Georgia, serif; text-decoration: none; }
+  .hero-texto { display: grid; grid-template-columns: 46% 54%; grid-template-areas: 'lugar collage' 'saludo collage' 'lema collage' 'boton collage'; align-items: center; padding: 0 32px; }
+  .hero .lugar { grid-area: lugar; align-self: end; }
+  .hero h1 { grid-area: saludo; }
+  .hero .collage { grid-area: collage; }
+  .hero .lema { grid-area: lema; }
+  .hero .principal { grid-area: boton; align-self: start; width: auto; padding: 9px 48px; }
+  .movil { display: none; }
+  .escritorio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 0 24px; text-align: center; }
+  .opcion { display: grid; justify-items: center; gap: 6px; align-content: start; }
+  .opcion img { width: 100%; height: 150px; object-fit: contain; }
+  .opcion .boton { min-width: 70%; font-size: 24px; }
+  .opcion .precio { display: block; }
+  .finca-entera { max-width: 760px; margin: 24px auto; }
+}
+@media (prefers-reduced-motion: reduce) { .album * { transition: none !important; animation: none !important; } }
+
+/* Los dibujos traen fondo de papel: se funden con el papel de la página. */
+.album .collage img, .album .casas img, .album .finca-entera img { mix-blend-mode: darken; }

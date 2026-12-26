@@ -1,14 +1,22 @@
 ---
-// Portada renovada (2026-12-26): fotos reales de la finca y reserva directa en /reservas.
-import { Image } from 'astro:assets'
+// Portada «Álbum de familia» (kit de Klary, 2026-12-27). Las fotos reales muestran las instalaciones;
+// los dibujos son símbolos. Precios iguales a la API de reservas (lib/pricing.js): el total lo calcula el servidor.
+import { Image, getImage } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import FeatureCard from '../components/FeatureCard.astro'
+import Marca from '../assets/kit/marca.webp'
+import Bienvenida from '../assets/kit/bienvenida.webp'
+import Escritorio from '../assets/kit/escritorio.webp'
+import Gallina from '../assets/kit/gallina.webp'
+import Flor from '../assets/kit/flor.webp'
+import DuplexFloral from '../assets/kit/duplex-floral.webp'
+import CasaFloral from '../assets/kit/casa-floral.webp'
+import Duplex from '../assets/kit/duplex.webp'
+import Casa3 from '../assets/kit/casa-3.webp'
+import Finca from '../assets/kit/finca.webp'
+import Cocina from '../assets/kit/cocina.webp'
+import Mascota from '../assets/kit/mascota.webp'
 import Ubicacion from '../assets/Ubicacion.jpeg'
-import Portada from '../assets/galeria/Boquete (16).jpg'
-import Apartamentos from '../assets/galeria/Apartamentos.png'
-import CasaPrincipal from '../assets/galeria/CasaPrincipal.png'
 import Piscina from '../assets/galeria/Piscina.png'
-import Familia from '../assets/galeria/Boquete (10).jpg'
 import Gallinas from '../assets/galeria/Boquete (1).jpg'
 import Pavos from '../assets/galeria/Boquete (3).jpg'
 import Mangos from '../assets/galeria/Boquete (5).jpg'
@@ -18,42 +26,31 @@ import Estanque from '../assets/galeria/Boquete (14).jpg'
 
 const pageTitle = 'Hospedaje en Boquete, Panamá | Senderos Amados'
 const pageDescription =
-  'Senderos Amados: tres casas en una finca de casi una hectárea en Boquete, Panamá, a 3 minutos del centro. Reserva directo con la familia desde $75 la noche, o la finca entera por $295.'
+  'Senderos Amados: tres casas en una finca familiar en Boquete, Panamá. Gallinas sueltas y olor a budín. Desde $75 la noche, o la finca entera por $295.'
 
-const features = [
-  {
-    title: 'Propiedad de 9900 m²',
-    description:
-      'Casi una hectárea de terreno para que la familia corra libre y explore.',
-    icon: '🌳',
-  },
-  {
-    title: 'A 3 min del Centro',
-    description:
-      'Ubicación ideal: paz rural, pero a pasos del vibrante Parque Central de Boquete.',
-    icon: '📍',
-  },
-  {
-    title: 'Jardín Extenso',
-    description:
-      'Rincones de relajación para leer, practicar yoga o simplemente respirar el aire fresco.',
-    icon: '🧘',
-  },
-  {
-    title: 'Ambiente de Finca',
-    description:
-      'Una experiencia auténtica, con gallinas paseando libremente, ideal para los pequeños.',
-    icon: '🐔',
-  },
-]
+// Solo se descarga el collage del dispositivo: <picture> con su versión para celular y para escritorio.
+const heroMovil = await getImage({ src: Bienvenida, width: 780, format: 'webp', quality: 72 })
+const heroMovil1x = await getImage({ src: Bienvenida, width: 400, format: 'webp', quality: 72 })
+const heroEscritorio = await getImage({ src: Escritorio, width: 835, format: 'webp', quality: 78 })
 
-// Mismos precios que la API de reservas (lib/pricing.js); el total real lo calcula el servidor.
+// Imágenes que solo se ven en un tamaño de pantalla: el otro tamaño no las descarga.
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+const MOVIL = '(max-width: 899px)'
+const ESCRITORIO = '(min-width: 900px)'
+const solo = async (src, width) => (await getImage({ src, width, format: 'webp' })).src
+const img = {
+  duplexFloral: await solo(DuplexFloral, 780),
+  casaFloral: await solo(CasaFloral, 520),
+  duplex: await solo(Duplex, 470),
+  casa3: await solo(Casa3, 470),
+  finca: await solo(Finca, 403),
+}
+
 const casas = [
-  { nombre: 'Casa 1', personas: 4, camas: '1 cama doble y 2 camas 3/4', precio: '$75', adicional: '$12.50' },
-  { nombre: 'Casa 2', personas: 4, camas: '2 camas dobles', precio: '$75', adicional: '$12.50' },
-  { nombre: 'Casa 3', personas: 3, camas: '3 camas 3/4', precio: '$80', adicional: '$15' },
+  { nombre: 'Casa 1', personas: 4, camas: '1 cama doble y 2 camas 3/4', precio: '$75', adicional: '$12.50', foto: img.duplex },
+  { nombre: 'Casa 2', personas: 4, camas: '2 camas dobles', precio: '$75', adicional: '$12.50', foto: img.duplex },
+  { nombre: 'Casa 3', personas: 3, camas: '3 camas 3/4', precio: '$80', adicional: '$15', foto: img.casa3 },
 ]
-
 const finca = [
   { foto: Gallinas, texto: 'Gallinas sueltas por el jardín' },
   { foto: Pavos, texto: 'Pavos y aves de la finca' },
@@ -64,145 +61,137 @@ const finca = [
 ]
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
-  <section class="relative min-h-[70vh] flex items-end text-white overflow-hidden">
-    <Image
-      src={Portada}
-      alt="Vista de las montañas de Boquete con arcoíris desde Senderos Amados"
-      class="absolute inset-0 w-full h-full object-cover"
-      loading="eager"
-      widths={[640, 1024, 1600]}
-      sizes="100vw"
-    />
-    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
-    <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 pt-32">
-      <p class="uppercase tracking-widest text-yellow-300 text-sm font-bold mb-3">Boquete, Chiriquí · Panamá</p>
-      <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight max-w-3xl">Senderos Amados</h1>
-      <p class="text-xl md:text-2xl max-w-2xl mb-8">
-        Tres casas en una finca de casi una hectárea, a 3 minutos del centro. Reserva directo con la familia.
-      </p>
-      <div class="flex flex-wrap gap-4 items-center">
-        <a
-          href="/reservas/"
-          class="inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-8 py-3 rounded-full text-lg font-bold transition duration-300 shadow-xl"
-        >
-          Ver fechas y reservar
-        </a>
-        <a href="#casas" class="inline-block underline underline-offset-4 hover:text-yellow-300 font-semibold">
-          Desde $75 la noche, sin mascotas · ver las casas
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="acerca" class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h2 class="text-4xl font-extrabold text-green-800 mb-6">Un refugio de paz en Boquete</h2>
-        <p class="text-lg text-gray-600 mb-4">
-          Despierta con el canto de los pájaros y el aire fresco de la montaña. Senderos Amados es una
-          finca familiar de 9,900 m² con jardines, árboles frutales, piscina y animales sueltos, lejos
-          del bullicio pero cerca de todo.
-        </p>
-        <p class="text-lg text-gray-600">
-          Aquí te atiende la familia: escríbenos y te ayudamos a armar tu estadía.
-        </p>
-      </div>
-      <Image
-        src={Familia}
-        alt="La familia de Senderos Amados"
-        class="rounded-2xl shadow-xl w-full h-80 object-cover"
-        widths={[480, 800]}
-        sizes="(min-width: 768px) 50vw, 100vw"
-      />
-    </div>
-  </section>
-
-  <section id="servicios" class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-100">
-    <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl font-bold text-green-800 mb-10">Por qué te va a gustar</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        {features.map((feature) => <FeatureCard title={feature.title} description={feature.description} icon={feature.icon} />)}
-      </div>
-    </div>
-  </section>
-
-  <section id="casas" class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl font-extrabold text-green-800 mb-3 text-center">Las casas</h2>
-      <p class="text-center text-gray-600 mb-3">
-        Solo dinos cuántas personas son: te asignamos las casas y te damos el precio. Hasta 11 personas.
-      </p>
-      <p class="text-center mb-10">
-        <span class="inline-block bg-yellow-100 text-yellow-900 font-bold px-4 py-2 rounded-full">No incluye mascotas: $20 por noche cada una</span>
-      </p>
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <Image src={CasaPrincipal} alt="Una de las casas de Senderos Amados" class="rounded-2xl shadow-lg w-full h-72 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
-        <Image src={Apartamentos} alt="Otra de las casas de Senderos Amados entre jardines" class="rounded-2xl shadow-lg w-full h-72 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {
-          casas.map((casa) => (
-            <a href="/reservas/" class="block p-6 bg-white rounded-2xl shadow-lg border-t-4 border-green-600 hover:shadow-2xl transition">
-              <h3 class="text-2xl font-bold text-green-800">{casa.nombre}</h3>
-              <p class="text-gray-600 mt-1">Hasta {casa.personas} personas · {casa.camas}</p>
-              <p class="mt-4 text-3xl font-extrabold text-green-700">
-                {casa.precio} <span class="text-base font-medium text-gray-500">la noche</span>
-              </p>
-              <p class="text-sm text-gray-500">Para 1 o 2 personas · +{casa.adicional} por persona adicional</p>
-              <p class="text-sm font-semibold text-yellow-800 mt-1">No incluye mascotas</p>
-            </a>
-          ))
-        }
-      </div>
-      <a href="/reservas/" class="mt-6 flex flex-wrap gap-4 justify-between items-center p-6 rounded-2xl bg-green-800 text-white hover:bg-green-700 transition">
-        <span>
-          <span class="block text-2xl font-bold">Reserva la finca entera</span>
-          <span class="text-green-100">Las tres casas solo para tu grupo, privada, hasta 11 personas</span>
-        </span>
-        <span class="text-right">
-          <span class="block text-3xl font-extrabold text-yellow-300">$295 <span class="text-base font-medium text-green-100">la noche</span></span>
-          <span class="text-sm font-semibold text-yellow-200">No incluye mascotas: $20 por noche cada una</span>
-        </span>
+<BaseLayout title={pageTitle} description={pageDescription} album>
+  <link slot="head" rel="stylesheet" href="/kit/album.css" />
+  <div class="album">
+    <header class="cabecera">
+      <a href="/" class="marca" aria-label="Senderos Amados, inicio">
+        <Image src={Marca} alt="Senderos Amados" width={300} loading="eager" fetchpriority="high" />
       </a>
-      <div class="mt-6 p-5 rounded-2xl border border-green-200 bg-green-50 text-green-900">
-        <p class="font-bold mb-1">Reglas de la casa</p>
-        <p>No se permiten fiestas ni visitas que se queden a dormir.</p>
-      </div>
-    </div>
-  </section>
+      <nav class="nav-escritorio" aria-label="Principal">
+        <a href="#casas">Las casas</a>
+        <a href="/reservas/">Extras</a>
+        <a href="/reservas/#mis-reservas">Mis reservas</a>
+        <a class="boton" href="/reservas/">Reservar</a>
+      </nav>
+      <details class="nav-movil">
+        <summary aria-label="Menú"><span></span><span></span><span></span></summary>
+        <nav aria-label="Menú">
+          <a href="#casas">Las casas</a>
+          <a href="/reservas/">Reservar</a>
+          <a href="/reservas/#mis-reservas">Mis reservas</a>
+          <a href="/galeria">Galería</a>
+          <a href="/productos">Productos</a>
+          <a href="#ubicacion">Ubicación</a>
+        </nav>
+      </details>
+    </header>
 
-  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-100">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <Image src={Piscina} alt="Piscina rodeada de árboles en Senderos Amados" class="rounded-2xl shadow-xl w-full h-80 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
-      <div>
-        <h2 class="text-3xl font-bold text-green-800 mb-4">Piscina y jardines</h2>
-        <p class="text-lg text-gray-600">
-          Una piscina entre palmas y guineos, hamacas y caminos para recorrer la finca. Rincones para leer,
-          hacer yoga o simplemente respirar.
-        </p>
+    <section class="hero" aria-labelledby="saludo">
+      <div class="hero-texto">
+        <p class="lugar">Boquete, Panamá</p>
+        <h1 id="saludo">Qué bueno<br />que llegaste.</h1>
+        <picture class="collage">
+          <source media="(min-width: 900px)" srcset={heroEscritorio.src} width="835" height="493" />
+          <img src={heroMovil.src} srcset={`${heroMovil1x.src} 400w, ${heroMovil.src} 780w`} sizes="100vw" width="780" height="775" alt="Los abuelos con el budín y una gallinita, delante de la foto de una de las casas" fetchpriority="high" decoding="async" />
+        </picture>
+        <p class="lema">Tres casas, gallinas sueltas<br />y olor a budín.</p>
+        <a class="boton principal" href="/reservas/">Reservar →</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold text-green-800 mb-8 text-center">La vida en la finca</h2>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {
-          finca.map((item) => (
-            <figure class="relative overflow-hidden rounded-2xl shadow-md">
-              <Image src={item.foto} alt={item.texto} class="w-full h-44 md:h-60 object-cover" widths={[320, 480]} sizes="(min-width: 768px) 33vw, 50vw" />
-              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent text-white text-sm font-semibold px-3 pt-6 pb-2">{item.texto}</figcaption>
-            </figure>
-          ))
-        }
+    <div class="mantel" aria-hidden="true"></div>
+
+    <section id="casas" class="casas" aria-labelledby="casas-titulo">
+      <h2 id="casas-titulo">
+        <span class="rama espejo" aria-hidden="true"></span> Nuestras casas
+        <Image src={Gallina} alt="" width={56} class="gallina" />
+      </h2>
+      <p class="intro">Solo dinos cuántas personas son: te asignamos las casas y te damos el precio.</p>
+
+      <!-- Celular: una sola fachada para el dúplex y dos columnas de precio separadas por costura. -->
+      <div class="movil">
+        <picture><source media={MOVIL} srcset={img.duplexFloral} /><img src={PIXEL} alt="Fachada del dúplex donde están la Casa 1 y la Casa 2" width="780" height="243" class="ancho" loading="lazy" /></picture>
+        <div class="dos">
+          {casas.slice(0, 2).map((casa) => (
+            <div class="columna">
+              <h3>{casa.nombre}</h3>
+              <p class="cupo">Hasta {casa.personas} personas</p>
+              <p class="precio"><b>{casa.precio} la noche</b><small>para 1 o 2</small></p>
+              <p class="adicional">+{casa.adicional} por persona adicional</p>
+              <a class="boton" href="/reservas/">Reservar →</a>
+            </div>
+          ))}
+        </div>
+        <div class="casa3">
+          <picture><source media={MOVIL} srcset={img.casaFloral} /><img src={PIXEL} alt="Casa 3" width="520" height="281" loading="lazy" /></picture>
+          <div class="columna">
+            <h3>{casas[2].nombre}</h3>
+            <p class="cupo">Hasta {casas[2].personas} personas</p>
+            <p class="precio"><b>{casas[2].precio} la noche</b><small>para 1 o 2</small></p>
+            <p class="adicional">+{casas[2].adicional} por persona adicional</p>
+            <a class="boton" href="/reservas/">Reservar →</a>
+          </div>
+        </div>
       </div>
-      <p class="text-center mt-6"><a href="/galeria" class="text-green-700 font-semibold underline underline-offset-4">Ver toda la galería</a></p>
-    </div>
-  </section>
 
-  <section id="ubicacion" class="py-16 bg-white">
+      <!-- Escritorio: cuatro opciones bajo el mantel. -->
+      <div class="escritorio">
+        {casas.map((casa) => (
+          <div class="opcion">
+            <picture><source media={ESCRITORIO} srcset={casa.foto} /><img src={PIXEL} alt="" width="470" height="150" loading="lazy" /></picture>
+            <a class="boton" href="/reservas/">{casa.nombre}</a>
+            <p class="cupo">Hasta {casa.personas} personas · {casa.camas}</p>
+            <p class="precio"><b>{casa.precio} la noche</b> <small>para 1 o 2 · +{casa.adicional} por persona adicional</small></p>
+          </div>
+        ))}
+        <div class="opcion">
+          <picture><source media={ESCRITORIO} srcset={img.finca} /><img src={PIXEL} alt="" width="403" height="195" loading="lazy" /></picture>
+          <a class="boton" href="/reservas/">Finca entera</a>
+          <p class="cupo">Privada para tu grupo, hasta 11 personas</p>
+          <p class="precio"><b>$295 la noche</b></p>
+        </div>
+      </div>
+
+      <div class="finca-entera">
+        <Image src={Flor} alt="" width={60} class="flor izq" />
+        <Image src={Flor} alt="" width={60} class="flor der" />
+        <h3>Finca entera</h3>
+        <p>Privada para tu grupo, hasta 11 personas</p>
+        <p class="precio"><b>$295 la noche</b></p>
+        <a class="boton principal" href="/reservas/">Reservar →</a>
+      </div>
+
+      <ul class="avisos">
+        <li><Image src={Mascota} alt="" width={28} /> No incluye mascotas: $20 por noche cada una</li>
+        <li><Image src={Cocina} alt="" width={28} /> Cocina equipada</li>
+        <li><span class="rama" aria-hidden="true"></span> Reglas de la casa: no se permiten fiestas ni visitas que se queden a dormir</li>
+      </ul>
+    </section>
+
+    <div class="mantel" aria-hidden="true"></div>
+
+    <section class="fotos" aria-labelledby="piscina-titulo">
+      <h2 id="piscina-titulo">Piscina y jardines</h2>
+      <Image src={Piscina} alt="Piscina rodeada de árboles en Senderos Amados" class="foto-pegada" widths={[400, 800]} sizes="(min-width: 720px) 680px, 92vw" loading="lazy" />
+      <p class="lema">Hamacas, palmas, guineos y caminos para recorrer la finca.</p>
+    </section>
+
+    <section class="fotos" aria-labelledby="finca-titulo">
+      <h2 id="finca-titulo">La vida en la finca</h2>
+      <div class="galeria">
+        {finca.map((item) => (
+          <figure>
+            <Image src={item.foto} alt={item.texto} widths={[240, 400]} sizes="(min-width: 720px) 220px, 46vw" loading="lazy" />
+            <figcaption>{item.texto}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="centro"><a href="/galeria">Ver toda la galería</a></p>
+    </section>
+
+    <div class="mantel" aria-hidden="true"></div>
+  <section id="ubicacion" class="py-16 album-seccion">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-extrabold text-center text-green-800 mb-12">
         Ubicación
@@ -276,18 +265,12 @@ const finca = [
     </div>
   </section>
 
-  <section id="disponibilidad" class="bg-green-700 text-white py-14 text-center px-4">
-    <h2 class="text-3xl md:text-4xl font-bold mb-4">¡Tu escapada de tranquilidad te espera!</h2>
-    <p class="text-xl mb-8 max-w-2xl mx-auto">Mira qué casas están libres, cuánto cuesta y envía tu solicitud. La familia te confirma por WhatsApp.</p>
-    <a
-      href="/reservas/"
-      class="inline-block bg-yellow-400 text-green-900 hover:bg-yellow-300 px-10 py-4 rounded-full text-xl font-bold transition duration-300 shadow-2xl"
-    >
-      Ver fechas y reservar
-    </a>
-    <p class="mt-6 text-green-100">
-      ¿Prefieres Booking?
-      <a href="https://www.booking.com/hotel/pa/los-senderos-amados.html" class="underline hover:text-yellow-300">Míranos allí</a>
-    </p>
-  </section>
+
+    <section class="cierre">
+      <h2>¡Te esperamos!</h2>
+      <p class="lema">Pon tus fechas y cuántas personas son. La familia te confirma por WhatsApp.</p>
+      <a class="boton principal" href="/reservas/">Reservar →</a>
+      <p class="centro">¿Prefieres Booking? <a href="https://www.booking.com/hotel/pa/los-senderos-amados.html">Míranos allí</a></p>
+    </section>
+  </div>
 </BaseLayout>
