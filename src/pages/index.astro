@@ -279,4 +279,17 @@ const finca = [
       <p class="centro">¿Prefieres Booking? <a href="https://www.booking.com/hotel/pa/los-senderos-amados.html">Míranos allí</a></p>
     </section>
   </div>
+  <script>
+    // Estadísticas de visitas (panel de la familia): sin cookies ni datos personales, cuando el navegador está libre.
+    // No cuenta equipos donde se abrió el panel de la familia ni navegadores automáticos.
+    try {
+      if (localStorage.getItem('senderos:familia') !== '1' && !navigator.webdriver && navigator.sendBeacon) {
+        const params = new URLSearchParams(location.search)
+        const body = JSON.stringify({ pagina: 'portada', ref: document.referrer || '', utm: params.get('utm_source') || '' })
+        const send = () => navigator.sendBeacon('https://api.reservas.senderosamados.rsanjur.com/publico/visita', new Blob([body], { type: 'text/plain' }))
+        if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 4000 })
+        else setTimeout(send, 1500)
+      }
+    } catch {}
+  </script>
 </BaseLayout>
