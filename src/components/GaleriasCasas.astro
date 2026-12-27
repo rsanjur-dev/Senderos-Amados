@@ -1,0 +1,108 @@
+---
+// Galería de fotos reales por casa (2026-12-27). Miniaturas de 200 px de alto bajo demanda;
+// la foto grande (hasta 1200 px) solo se pide al abrir el visor.
+import fotos from '../data/fotos-casas.json'
+
+const casas = [1, 2, 3].map((numero) => ({ numero, nombre: `Casa ${numero}`, fotos: fotos[String(numero) as '1' | '2' | '3'] }))
+const ruta = (numero: number, nombre: string, size: 'mini' | '1200') => `/casas/casa-${numero}/${nombre}-${size}.webp`
+---
+
+<section class="galerias" aria-labelledby="fotos-titulo">
+  <h2 id="fotos-titulo">Fotos de las casas</h2>
+  <p class="intro">Fotos reales de cada casa. Toca una para verla grande.</p>
+  {
+    casas.map((casa) => (
+      <div class="galeria-casa">
+        <h3>{casa.nombre}</h3>
+        <ul class="tira">
+          {casa.fotos.map((foto, index) => (
+            <li>
+              <button
+                type="button"
+                class="mini"
+                aria-label={`Ver foto de ${casa.nombre}: ${foto.texto}`}
+                data-casa={casa.nombre}
+                data-index={index}
+                data-fotos={JSON.stringify(casa.fotos.map((f) => ({ src: ruta(casa.numero, f.nombre, '1200'), texto: f.texto, w: f.w, h: f.h })))}
+              >
+                <img src={ruta(casa.numero, foto.nombre, 'mini')} alt="" width={foto.mw} height={foto.mh} loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <dialog class="visor" aria-label="Fotos de la casa">
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="flecha izq" aria-label="Foto anterior">‹</button>
+    <button type="button" class="flecha der" aria-label="Foto siguiente">›</button>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.galerias .visor')
+  if (dialog) {
+    const img = dialog.querySelector('img')!
+    const caption = dialog.querySelector('figcaption')!
+    let list: { src: string; texto: string; w: number; h: number }[] = []
+    let casa = ''
+    let current = 0
+    const show = () => {
+      const foto = list[current]
+      img.src = foto.src
+      img.width = foto.w
+      img.height = foto.h
+      img.alt = `${casa}: ${foto.texto}`
+      caption.textContent = `${casa} · ${foto.texto} (${current + 1} de ${list.length})`
+    }
+    const move = (step: number) => {
+      current = (current + step + list.length) % list.length
+      show()
+    }
+    document.querySelectorAll<HTMLButtonElement>('.galerias .mini').forEach((button) => {
+      button.addEventListener('click', () => {
+        list = JSON.parse(button.dataset.fotos ?? '[]')
+        casa = button.dataset.casa ?? ''
+        current = Number(button.dataset.index ?? 0)
+        show()
+        dialog.showModal()
+      })
+    })
+    dialog.querySelector('.cerrar')!.addEventListener('click', () => dialog.close())
+    dialog.querySelector('.izq')!.addEventListener('click', () => move(-1))
+    dialog.querySelector('.der')!.addEventListener('click', () => move(1))
+    dialog.addEventListener('click', (event) => event.target === dialog && dialog.close())
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') move(1)
+      if (event.key === 'ArrowLeft') move(-1)
+    })
+    dialog.addEventListener('close', () => img.removeAttribute('src'))
+  }
+</script>
+
+<style>
+  .galerias { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
+  .intro { text-align: center; margin: 0 0 10px; }
+  .galeria-casa { margin: 0 0 14px; min-width: 0; }
+  .galeria-casa h3 { font-size: clamp(22px, 6.5vw, 30px); margin: 4px 0 6px; text-align: left; }
+  .tira { list-style: none; margin: 0; padding: 2px 2px 8px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .tira li { flex: none; scroll-snap-align: start; }
+  .mini { display: block; padding: 3px; background: #fffaf1; border: 1px solid #e8c9a3; border-radius: 10px; box-shadow: 0 2px 5px #6d300e22; cursor: pointer; }
+  .mini img { display: block; height: 110px; width: auto; max-width: 200px; object-fit: cover; border-radius: 7px; }
+  .visor { width: min(96vw, 1000px); max-height: 94vh; padding: 0; border: 8px solid #fffaf1; border-radius: 14px; background: #fffaf1; box-shadow: 0 10px 40px #2a0e0580; }
+  .visor::backdrop { background: #2a0e05cc; }
+  .visor figure { margin: 0; }
+  .visor img { display: block; width: 100%; height: auto; max-height: calc(94vh - 60px); object-fit: contain; background: #f4e3cc; }
+  .visor figcaption { padding: 8px 12px; font: italic 700 16px/1.2 Fraunces, Georgia, serif; color: #842010; text-align: center; }
+  .cerrar, .flecha { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fffaf1e6; color: #842010; font: 700 26px/1 sans-serif; cursor: pointer; box-shadow: 0 2px 6px #0004; }
+  .cerrar { top: 8px; right: 8px; }
+  .flecha { top: 40%; }
+  .izq { left: 8px; }
+  .der { right: 8px; }
+  @media (min-width: 900px) { .mini img { height: 150px; max-width: 260px; } }
+</style>

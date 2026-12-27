@@ -3,6 +3,7 @@
 // los dibujos son símbolos. Precios iguales a la API de reservas (lib/pricing.js): el total lo calcula el servidor.
 import { Image, getImage } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import GaleriasCasas from '../components/GaleriasCasas.astro'
 import Marca from '../assets/kit/marca.webp'
 import Bienvenida from '../assets/kit/bienvenida.webp'
 import Escritorio from '../assets/kit/escritorio.webp'
@@ -169,6 +170,10 @@ const finca = [
         <li><span class="rama" aria-hidden="true"></span> Reglas de la casa: no se permiten fiestas ni visitas que se queden a dormir</li>
       </ul>
     </section>
+
+    <div class="mantel" aria-hidden="true"></div>
+
+    <GaleriasCasas />
 
     <div class="mantel" aria-hidden="true"></div>
 
