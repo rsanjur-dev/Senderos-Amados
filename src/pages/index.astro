@@ -47,9 +47,9 @@ const img = {
 }
 
 const casas = [
-  { nombre: 'Casa 1', personas: 4, camas: '1 cama doble y 2 camas 3/4', precio: '$75', adicional: '$12.50', foto: img.duplex },
-  { nombre: 'Casa 2', personas: 4, camas: '2 camas dobles', precio: '$75', adicional: '$12.50', foto: img.duplex },
-  { nombre: 'Casa 3', personas: 3, camas: '3 camas 3/4', precio: '$80', adicional: '$15', foto: img.casa3 },
+  { numero: 1, nombre: 'Casa 1', personas: 4, camas: '1 cama doble y 2 camas 3/4', precio: '$75', adicional: '$12.50', foto: img.duplex },
+  { numero: 2, nombre: 'Casa 2', personas: 4, camas: '2 camas dobles', precio: '$75', adicional: '$12.50', foto: img.duplex },
+  { numero: 3, nombre: 'Casa 3', personas: 3, camas: '3 camas 3/4', precio: '$80', adicional: '$15', foto: img.casa3 },
 ]
 const finca = [
   { foto: Gallinas, texto: 'Gallinas sueltas por el jardín' },
@@ -70,7 +70,7 @@ const finca = [
       </a>
       <nav class="nav-escritorio" aria-label="Principal">
         <a href="#casas">Las casas</a>
-        <a href="/reservas/">Extras</a>
+        <a href="/reservas/?paso=extras">Extras</a>
         <a href="/reservas/#mis-reservas">Mis reservas</a>
         <a class="boton" href="/reservas/">Reservar</a>
       </nav>
@@ -79,6 +79,7 @@ const finca = [
         <nav aria-label="Menú">
           <a href="#casas">Las casas</a>
           <a href="/reservas/">Reservar</a>
+          <a href="/reservas/?paso=extras">Extras</a>
           <a href="/reservas/#mis-reservas">Mis reservas</a>
           <a href="/galeria">Galería</a>
           <a href="/productos">Productos</a>
@@ -107,7 +108,7 @@ const finca = [
         <span class="rama espejo" aria-hidden="true"></span> Nuestras casas
         <Image src={Gallina} alt="" width={56} class="gallina" />
       </h2>
-      <p class="intro">Solo dinos cuántas personas son: te asignamos las casas y te damos el precio.</p>
+      <p class="intro">Elige tu casa o tus casas. Las tres juntas son la finca entera, privada para tu grupo, por $295 la noche.</p>
 
       <!-- Celular: una sola fachada para el dúplex y dos columnas de precio separadas por costura. -->
       <div class="movil">
@@ -119,7 +120,7 @@ const finca = [
               <p class="cupo">Hasta {casa.personas} personas</p>
               <p class="precio"><b>{casa.precio} la noche</b><small>para 1 o 2</small></p>
               <p class="adicional">+{casa.adicional} por persona adicional</p>
-              <a class="boton" href="/reservas/">Reservar →</a>
+              <a class="boton" href={`/reservas/?casa=${casa.numero}`}>Reservar →</a>
             </div>
           ))}
         </div>
@@ -130,7 +131,7 @@ const finca = [
             <p class="cupo">Hasta {casas[2].personas} personas</p>
             <p class="precio"><b>{casas[2].precio} la noche</b><small>para 1 o 2</small></p>
             <p class="adicional">+{casas[2].adicional} por persona adicional</p>
-            <a class="boton" href="/reservas/">Reservar →</a>
+            <a class="boton" href="/reservas/?casa=3">Reservar →</a>
           </div>
         </div>
       </div>
@@ -140,14 +141,14 @@ const finca = [
         {casas.map((casa) => (
           <div class="opcion">
             <picture><source media={ESCRITORIO} srcset={casa.foto} /><img src={PIXEL} alt="" width="470" height="150" loading="lazy" /></picture>
-            <a class="boton" href="/reservas/">{casa.nombre}</a>
+            <a class="boton" href={`/reservas/?casa=${casa.numero}`}>{casa.nombre}</a>
             <p class="cupo">Hasta {casa.personas} personas · {casa.camas}</p>
             <p class="precio"><b>{casa.precio} la noche</b> <small>para 1 o 2 · +{casa.adicional} por persona adicional</small></p>
           </div>
         ))}
         <div class="opcion">
           <picture><source media={ESCRITORIO} srcset={img.finca} /><img src={PIXEL} alt="" width="403" height="195" loading="lazy" /></picture>
-          <a class="boton" href="/reservas/">Finca entera</a>
+          <a class="boton" href="/reservas/?finca=1">Finca entera</a>
           <p class="cupo">Privada para tu grupo, hasta 11 personas</p>
           <p class="precio"><b>$295 la noche</b></p>
         </div>
@@ -159,7 +160,7 @@ const finca = [
         <h3>Finca entera</h3>
         <p>Privada para tu grupo, hasta 11 personas</p>
         <p class="precio"><b>$295 la noche</b></p>
-        <a class="boton principal" href="/reservas/">Reservar →</a>
+        <a class="boton principal" href="/reservas/?finca=1">Reservar →</a>
       </div>
 
       <ul class="avisos">
